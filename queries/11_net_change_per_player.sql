@@ -1,0 +1,11 @@
+-- Task 11: how much each player's balance changed because of the transactions
+--
+-- A bet takes money from the balance, a win and a refund give money back.
+-- net_change = total_win + total_refund - total_bet
+--
+-- Expected columns: player_id, total_bet, total_win, total_refund, net_change
+-- Sort: by player_id.
+--
+-- New: CASE inside SUM counts only some rows:
+-- SUM(CASE WHEN type = 'bet' THEN amount ELSE 0 END)
+
