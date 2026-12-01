@@ -1,6 +1,3 @@
-# Local database, built from schema.sql and seed.sql
-*.db
-
 # IDE and OS
 .idea/
 .vscode/
