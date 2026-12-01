@@ -3,6 +3,7 @@
 -- Expected columns: player_id, bets_count, total_bet
 -- Players with no bets are not needed.
 -- Sort: the biggest total_bet first.
+
 SELECT
     player_id
      , COUNT (*) AS bets_count
