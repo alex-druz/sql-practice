@@ -1,0 +1,45 @@
+name: sql
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: SQL tasks (PostgreSQL 18)
+    runs-on: ubuntu-latest
+
+    # A PostgreSQL server in a container next to the job, like the local Homebrew one
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: wallet_practice
+        ports:
+          - 5432:5432
+        # Wait until the database accepts connections before the steps start
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 5s
+          --health-retries 15
+
+    # psql reads the connection from these variables
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: wallet_practice
+
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Make sure psql is installed
+        run: command -v psql || (sudo apt-get update && sudo apt-get install -y postgresql-client)
+
+      - name: Build the database and check every query
+        run: ./check.sh
