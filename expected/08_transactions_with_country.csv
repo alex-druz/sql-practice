@@ -1,0 +1,14 @@
+id,player_id,country,currency,amount
+1,player-1001,PL,EUR,2.00
+3,player-1001,PL,EUR,2.00
+4,player-1001,PL,EUR,10.00
+6,player-1001,PL,EUR,5.00
+8,player-1002,DE,EUR,10.00
+9,player-1002,DE,EUR,10.00
+11,player-1002,DE,EUR,10.00
+12,player-1002,DE,EUR,10.00
+13,player-1003,PL,EUR,20.00
+14,player-1003,PL,EUR,20.00
+16,player-1003,PL,EUR,50.00
+18,player-1003,PL,EUR,20.00
+20,player-1004,US,USD,5.00
