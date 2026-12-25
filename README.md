@@ -40,7 +40,7 @@ is below it.
 | 01 | [Bets per player](queries/01_bets_per_player.sql) | `WHERE`, `GROUP BY`, `COUNT`, `SUM` |
 | 02 | [Players from Poland and Germany](queries/02_eu_players_by_balance.sql) | `OR` / `IN`, `ORDER BY` |
 | 03 | [Top 3 transactions](queries/03_top_3_transactions.sql) | `ORDER BY` + `LIMIT` |
-| 04 | [Totals by transaction type](queries/04_totals_by_type.sql) | `GROUP BY` |
+| 04 | [Totals by currency and transaction type](queries/04_totals_by_type.sql) | `JOIN`, `GROUP BY` two columns |
 | 05 | [Transactions of one day](queries/05_transactions_on_11_nov.sql) | timestamp range `>=` / `<` |
 | 06 | [Players who bet more than 30](queries/06_big_bettors.sql) | `HAVING` |
 | 07 | [Players per country](queries/07_players_per_country.sql) | sort by two columns |
@@ -60,7 +60,7 @@ is below it.
 | 16 | Running balance after every transaction | `SUM() OVER` |
 | 17 | Last transaction of each player | `ROW_NUMBER()` |
 | 18 | Seconds between bet and win | `LAG()` |
-| 19 | Daily GGR | CTE (`WITH`) |
+| 19 | Daily GGR per currency | CTE (`WITH`) |
 | 20 | Top winners per country | `RANK()`, `PARTITION BY` |
 
 ## How to run

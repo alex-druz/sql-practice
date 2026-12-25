@@ -1,4 +1,6 @@
-type,transactions_count,total_amount
-bet,13,174.00
-refund,1,5.00
-win,6,203.00
+currency,type,transactions_count,total_amount
+EUR,bet,12,169.00
+EUR,refund,1,5.00
+EUR,win,5,195.00
+USD,bet,1,5.00
+USD,win,1,8.00
